@@ -1,0 +1,10 @@
+Ce que montre la vignette :
+La vignette affiche la profondeur vue de la lumière sous forme de chiffres de 0 (sombre, très proche de la lumière) à 9 (clair, le sol le plus loin). Dans le scénario A (8×8, H=10), le sol occupe 50 texels au niveau 9 (d=1.0). La boîte 2 (h=2) apparaît en niveau 7 (9 texels), la boîte 1 (h=4) en niveau 5 (4 texels), et la boîte 3 (h=7, la plus haute et donc la plus proche de la lumière) en niveau 3 (1 texel). Les trois boîtes sont présentes : OBJETS VUS 3 SUR 3.
+
+Les objets qui manquent :
+Dans le scénario B (6×6, e=3, H=12), seules deux boîtes apparaissent (OBJETS VUS 2 SUR 4) : la boîte 1 (niveau 3, 4 texels) et la boîte 0 (niveau 7, 3 texels — son coin recouvert par la boîte 1 plus haute est caché). Deux boîtes manquent :
+- La boîte 2 (x de 4 à 6, z de 0 à 2, h=6) est entièrement hors du volume éclairé [-3, 3] × [-3, 3] : aucun texel ne couvre sa surface, elle ne laisse donc aucune trace ni ombre.
+- La boîte 3 (x de 0 à 2, z de 1 à 3, h=13) dépasse la hauteur H=12 de la lumière : étant au-dessus du plan de la lumière, elle est ignorée par la carte d'ombre.
+
+Pourquoi avant le premier bogue :
+Afficher cette vignette dès la création de la carte d'ombre permet de détecter immédiatement un volume mal cadré, une carte vide, une matrice inversée ou un objet absent — comme la boîte 2 hors champ ou la boîte 3 au-dessus de la lumière dans le scénario B — avant de perdre du temps à régler le biais ou à déboguer le nuanceur d'éclairage à l'aveugle.

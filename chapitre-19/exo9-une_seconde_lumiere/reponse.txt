@@ -1,0 +1,10 @@
+Ce que coute une lumiere :
+Chaque lumière projetant une ombre ajoute une passe entière qui redessine tous les objets du monde (M dessins) et une texture de profondeur carrée à 4 octets par texel. Dans le scénario A (M=5, U=2), deux lumières d'ombre (2048² et 1024²) représentent déjà 10 dessins d'ombre sur 17 au total et 20 971 520 octets (~20 Mo) de mémoire vidéo uniquement pour les cartes d'ombre. Dans le scénario B (M=6, U=1), les deux passes d'ombre (1024² et 512²) ajoutent 12 dessins d'ombre sur 25 et 5 242 880 octets (sur 5 588 480 octets avec la cible couleur 320×180).
+
+Pourquoi limiter les lumieres :
+Multiplier les lumières à ombres fait exploser à la fois le coût géométrique/CPU (un passage complet de la scène par lumière), la bande passante GPU et la mémoire vidéo (une carte haute résolution quadruple sa taille dès qu'on double son côté). C'est pourquoi les moteurs limitent strictement le nombre de lumières dynamiques qui projettent des ombres (souvent une lumière directionnelle principale et quelques projecteurs), les autres lumières n'éclairant la scène sans ombre portée.
+
+Quand la cle ment :
+La clé COULEUR stocke l'identifiant de la texture couleur d'une cible au lieu de celui de la cible elle-même ; or une carte d'ombre n'a pas de couleur, donc son identifiant couleur vaut 0 — la même valeur que la fenêtre !
+- Dans le scénario A (OMBRE 2048, OMBRE 1024, ECRAN), la dernière passe avant ECRAN est une passe d'ombre (cible 2) : le cache contient donc 0. Quand ECRAN arrive, il croit la fenêtre déjà liée et ne la relie pas : toute la scène est dessinée dans la carte d'ombre 2 (CLE COULEUR 1 2 2 FAUX).
+- Dans le scénario B (OMBRE 1024, OMBRE 512, COULEUR 320 180, ECRAN), la passe COULEUR (cible 3, couleur 103) s'intercale juste avant ECRAN : le cache contient 103 (≠ 0), donc ECRAN relie bien la fenêtre 0 et le bogue reste invisible (CLE COULEUR 1 2 3 0 JUSTE). Avec CLE CIBLE, les deux scénarios sont justes.
