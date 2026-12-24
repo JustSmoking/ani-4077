@@ -1,0 +1,8 @@
+Ce que le groupe epargne :
+Dans le scénario A, la sphère du groupe 1 (centre 20, rayon 5) est entièrement hors du plan x <= 10. Un seul test sur le groupe coupe ses trois objets enfants sans les tester : HIERARCHIQUE TESTS 3 VISIBLES 2 EPARGNES 3, contre PLAT TESTS 5 VISIBLES 2, soit ECONOMIE 2. Dès qu'un groupe contient beaucoup d'enfants hors du champ, ce seul test remplace un test par enfant et économise presque toute la descendance.
+
+Quand le test du groupe est inutile :
+Dans le scénario B, le groupe 0 est entièrement visible dans le champ (tout comme ses trois enfants). Le tester coûte donc un test supplémentaire sans rien couper : HIERARCHIQUE TESTS 4 EPARGNES 0 contre PLAT TESTS 3, soit ECONOMIE -1. Dans le scénario C, le sous-groupe 4 épargne 2 objets, mais les deux groupes testés et visibles/actifs compensent exactement ce gain (PLAT TESTS 6, HIERARCHIQUE TESTS 6, ECONOMIE 0). Un groupe qui reste dans le champ ou chevauche un plan coûte donc un test pour rien.
+
+Mon choix pour le manege :
+Si le manège reste en permanence au centre de l'écran, je ne testerais pas la sphère de son groupe. Puisqu'il est presque toujours visible (comme dans le scénario B), le test du groupe échoue à couper quoi que ce soit et ajoute un test inutile à chaque image (ECONOMIE -1). En revanche, si la caméra peut se détourner du manège ou lui tourner le dos, le test hiérarchique redevient rentable en coupant tous ses objets d'un seul coup.

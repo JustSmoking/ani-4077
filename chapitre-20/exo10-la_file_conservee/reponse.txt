@@ -1,0 +1,8 @@
+Ce que gagne la file conservee :
+Dans le scénario A, un seul objet change légèrement de clé (70 -> 75) sans bouleverser l'ordre trié de l'image 1. La file reconstruite depuis l'ordre de soumission refait DEPLACEMENTS 15 COMPARAISONS 20, tandis que la file conservée passe à DEPLACEMENTS 0 COMPARAISONS 7 (le minimum théorique N - 1, sans aucun déplacement). Dans le scénario C, où une seule clé chute à la fin (40 -> 5), la file conservée réduit encore nettement le travail : 6 déplacements et 11 comparaisons contre 15 et 19 pour la file reconstruite.
+
+Quand elle perd :
+Dans le scénario B, les clés de l'image 2 sont exactement l'inverse de l'ordre trié de l'image 1 : la file conservée part du pire cas possible et fait DEPLACEMENTS 15 COMPARAISONS 15 (égal au PIRE 15), alors que la file reconstruite était déjà dans le bon ordre et ne faisait que DEPLACEMENTS 0 COMPARAISONS 5. Conserver la file est donc contre-productif dès que l'ordre s'inverse ou change massivement d'une image à l'autre.
+
+Ce que je dis d'une camera qui tourne :
+Quand la caméra tourne à chaque image (ce qui arrive constamment en réalité virtuelle avec le suivi de la tête), la profondeur de presque tous les objets change en même temps par rapport à l'image précédente. L'ordre trié des clés n'est donc plus forcément presque trié : pour des rotations rapides ou des scènes chargées, la file conservée perd une partie de son avantage — surtout si le champ de profondeur est en poids faible derrière le matériau — et un algorithme sur clés entières comme le tri par base (radix sort) reste beaucoup plus prévisible.
